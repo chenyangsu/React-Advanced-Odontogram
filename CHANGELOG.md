@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Teeth lost to periodontitis (1-4) now give at least Stage III.** The 2017 staging table allows no tooth loss in Stages I and II and
+  puts 1-4 lost teeth in Stage III, but only the 5-teeth Stage IV rule was applied, so a case with 2 mm CAL and 4 lost teeth read Stage I.
+
 ## [2.9.0] - 2026-11-22
 
 ### Added

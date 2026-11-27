@@ -222,6 +222,12 @@ function deriveStage(
     band = Math.max(band, 3) as 1 | 2 | 3;
   }
 
+  // Stages I and II require no tooth loss due to periodontitis; 1-4 teeth lost
+  // is the Stage III criterion (Tonetti, Greenwell & Kornman 2018, staging table).
+  if (meta.toothLossPerio !== null && meta.toothLossPerio >= 1) {
+    band = Math.max(band, 3) as 1 | 2 | 3;
+  }
+
   let stage: PerioStage = STAGE_BY_BAND[band - 1];
 
   // Tooth loss attributable to periodontitis >= 5 is the Stage IV criterion

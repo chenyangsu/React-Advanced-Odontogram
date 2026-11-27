@@ -202,6 +202,20 @@ describe("stage (periodontitis only, else na)", () => {
     ).toBe("IV");
   });
 
+  it("tooth loss of 1-4 lifts a stage I CAL band to stage III", () => {
+    for (const toothLossPerio of [1, 4]) {
+      expect(
+        derivePerioClassification(base([tooth(11, 2), tooth(26, 2)], { toothLossPerio })).stage,
+      ).toBe("III");
+    }
+  });
+
+  it("toothLossPerio of 0 leaves the CAL band unchanged", () => {
+    expect(
+      derivePerioClassification(base([tooth(11, 2), tooth(26, 2)], { toothLossPerio: 0 })).stage,
+    ).toBe("I");
+  });
+
   it("toothLossPerio of 4 does NOT trigger stage IV", () => {
     expect(
       derivePerioClassification(
